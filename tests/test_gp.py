@@ -191,7 +191,7 @@ class TestGaussianProcessRegressor(unittest.TestCase):
         y_sample = self.derivative_gp.sample(self.X_test, n_draws=10)
         self.assertEqual(y_sample.shape, (10, 4))
 
-    def tets_sample_gradients(self):
+    def test_sample_gradients(self):
         self.derivative_gp.fit(self.X_train, self.y_train, self.X_train, self.dy_train)
         dy_sample = self.derivative_gp.sample_gradients(self.X_test, n_draws=10)
         self.assertEqual(dy_sample.shape, (10, 4 * 2))
