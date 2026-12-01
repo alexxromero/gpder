@@ -196,6 +196,24 @@ class TestGaussianProcessRegressor(unittest.TestCase):
         dy_sample = self.derivative_gp.sample_gradients(self.X_test, n_draws=10)
         self.assertEqual(dy_sample.shape, (10, 4 * 2))
 
+    def test_lml_cholesky_failure(self):
+        # Without noise or jitter, a huge length scale makes the training
+        # covariance all ones, so the Cholesky decomposition fails.
+        gp = GaussianProcessRegressor(
+            kernel=RegularKernel(noise_level=None, noise_level_bounds="fixed"),
+            kappa=0.0,
+            optimizer=None,
+        )
+        gp.fit(self.X_train, self.y_train)
+        theta = np.log([1.0, 1e9])
+
+        lml = gp._calculate_lml(theta, eval_gradient=False)
+        self.assertEqual(lml, -np.inf)
+
+        lml, grad = gp._calculate_lml(theta, eval_gradient=True)
+        self.assertEqual(lml, -np.inf)
+        np.testing.assert_array_equal(grad, np.zeros_like(theta))
+
 
 class TestGPIntegration(unittest.TestCase):
     def setUp(self):

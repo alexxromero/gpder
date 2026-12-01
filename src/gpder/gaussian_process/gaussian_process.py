@@ -781,7 +781,7 @@ class GaussianProcessRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
         try:
             L = scipy.linalg.cholesky(K, lower=True)
         except scipy.linalg.LinAlgError:
-            return -np.inf, np.zeros_like(theta) if eval_gradient else -np.inf
+            return (-np.inf, np.zeros_like(theta)) if eval_gradient else -np.inf
 
         alpha_chol = scipy.linalg.cho_solve((L, True), self._y_cholesky)
         log_likelihood_dims = -0.5 * np.einsum("ik,ik->k", self._y_cholesky, alpha_chol)
