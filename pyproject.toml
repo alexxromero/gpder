@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gpder"
-version = "1.0.1"
+version = "1.0.2"
 description = "Bayesian Experimental Design for Minimizing the Uncertainty of Gaussian Processes"
 authors = [{name="Alexis Romero", email="alexir2@uci.edu"}]
 license = "MIT"
